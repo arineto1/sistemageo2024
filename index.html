@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulado Interativo IFSC Geografia 2024</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- MathJax para renderizar fórmulas matemáticas em LaTeX de forma limpa -->
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#e0e7ff',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 6px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans antialiased">
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/95 border-b border-slate-200 dark:bg-slate-900/95 dark:border-slate-800 shadow-sm transition-colors duration-300">
+    <div class="w-[92%] lg:w-[88%] max-w-6xl mx-auto py-4 flex flex-wrap items-center justify-between gap-4">
+      
+      <div class="flex items-center space-x-3">
+        <div class="p-2.5 bg-indigo-600 text-white rounded-xl shadow-md">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">IFSC Concurso Público 2024</h1>
+          <p class="text-xs md:text-sm text-indigo-500 dark:text-indigo-400 font-bold uppercase tracking-wider">Caderno de Prova de Geografia — Simulado Focado</p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2.5">
+        <button
+          id="btn-toggle-passage"
+          onclick="togglePassage()"
+          class="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-indigo-600 text-white shadow-md shadow-indigo-600/25 transition-all hover:bg-indigo-700"
+        >
+          <span id="label-toggle-passage">Ocultar Texto Base</span>
+        </button>
+
+        <button
+          id="btn-toggle-reveal"
+          onclick="toggleRevealAll()"
+          class="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600/20 transition-all"
+        >
+          <span id="label-toggle-reveal">Gabarito Completo</span>
+        </button>
+
+        <button
+          onclick="confirmResetQuiz()"
+          class="px-4 py-2 text-sm font-semibold rounded-xl bg-rose-600/10 text-rose-600 dark:text-rose-400 hover:bg-rose-600/20 transition-all"
+        >
+          Reiniciar Progresso
+        </button>
+
+        <button
+          onclick="toggleDarkMode()"
+          class="p-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 dark:bg-slate-800 dark:border-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all"
+          title="Alternar Tema Escuro"
+        >
+          <span id="theme-icon">🌙</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- PAINEL DE RENDIMENTO PLANO -->
+  <section class="border-b bg-indigo-50/30 border-slate-200 dark:bg-slate-800/40 dark:border-slate-800 transition-colors duration-300">
+    <div class="w-[92%] lg:w-[88%] max-w-6xl mx-auto py-5 grid grid-cols-2 md:grid-cols-5 gap-4">
+      
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-sm text-center">
+        <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Respondidas</span>
+        <span class="text-2xl font-bold block mt-1 text-slate-700 dark:text-slate-200"><span id="stat-attempted">0</span><span class="text-sm font-normal text-slate-400"> / 50</span></span>
+        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-progress-attempted" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-sm text-center">
+        <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold block">Avaliadas</span>
+        <span class="text-2xl font-bold block mt-1 text-slate-700 dark:text-slate-200"><span id="stat-resolved">0</span><span class="text-sm font-normal text-slate-400"> / 50</span></span>
+        <div class="w-full bg-slate-200 dark:bg-slate-700 h-2 rounded-full mt-2.5 overflow-hidden">
+          <div id="stat-progress-resolved" class="bg-teal-500 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-sm text-center">
+        <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold block text-emerald-600 dark:text-emerald-400">Acertos</span>
+        <span id="stat-correct" class="text-2xl font-bold text-emerald-600 dark:text-emerald-400 block mt-1">0</span>
+        <span class="text-[10px] text-slate-400 block">Respostas validadas</span>
+      </div>
+
+      <div class="p-3.5 rounded-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-sm text-center">
+        <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold block text-rose-500">Erros</span>
+        <span id="stat-wrong" class="text-2xl font-bold text-rose-500 block mt-1">0</span>
+        <span class="text-[10px] text-slate-400 block">Respostas incorretas</span>
+      </div>
+
+      <div class="p-3.5 rounded-xl border border-indigo-600 bg-indigo-600 text-white shadow-sm col-span-2 md:col-span-1 flex flex-col justify-center items-center">
+        <span class="text-xs uppercase tracking-wider opacity-85 font-semibold">Aproveitamento</span>
+        <span id="stat-accuracy" class="text-3xl font-extrabold mt-1">0%</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FLUXO PRINCIPAL DE CONTEÚDO (LARGURA DE 80-92% INTEGRAL) -->
+  <main class="w-[92%] lg:w-[88%] max-w-6xl mx-auto py-8 transition-all duration-300">
+    <div class="space-y-8">
+      
+      <!-- CARD DO TEXTO BASE DO CADERNO DE LÍNGUA PORTUGUESA -->
+      <section id="passage-panel-card" class="p-8 rounded-3xl border border-indigo-100 bg-white dark:bg-slate-800 dark:border-slate-700 shadow-lg transition-colors duration-300">
+        <div class="border-b border-slate-100 dark:border-slate-700 pb-4 mb-6">
+          <span class="text-xs font-bold text-indigo-500 dark:text-indigo-400 uppercase tracking-widest block mb-1">Leitura Obrigatória (Questões 1 a 5)</span>
+          <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white leading-tight">Texto 1 — A vida nas primeiras cidades áridas do Brasil</h2>
+          <span class="text-sm text-slate-400">Por Juliana Faddul — Adaptado para fins pedagógicos (página 3 do caderno oficial)</span>
+        </div>
+
+        <!-- Renderização Fiel das Linhas Enumeradas da Prova com fontes aumentadas e rolagem horizontal garantida -->
+        <div class="font-mono text-base md:text-lg lg:text-xl leading-relaxed space-y-2 bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-100 dark:border-slate-900 max-h-[500px] overflow-auto">
+          <div id="passage-lines-container" class="space-y-1">
+            <!-- Gerado dinamicamente via Javascript -->
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-400 mt-4 italic">
+          * Atente para os números das linhas ao lado para verificar a regência, concordância e sintaxe exigidas nas questões de Língua Portuguesa logo abaixo.
+        </p>
+      </section>
+
+      <!-- BOTÃO GLOBAL DE RESOLUÇÃO EM MASSA -->
+      <div class="flex items-center justify-between flex-wrap gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        <h3 class="text-lg md:text-xl font-bold text-indigo-600 dark:text-indigo-400">
+          Caderno Geral de Questões (<span id="visible-questions-count" class="font-extrabold text-indigo-700 dark:text-indigo-300">50</span> / 50)
+        </h3>
+        <button
+          onclick="resolveAllSelected()"
+          class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs md:text-sm rounded-xl shadow-md transition-all flex items-center gap-1.5"
+        >
+          ✔ Avaliar Todas Selecionadas
+        </button>
+      </div>
+
+      <!-- LISTA DINÂMICA DE CARDS DE QUESTÕES -->
+      <div id="questions-list-root" class="space-y-8">
+        <!-- Injetado dinamicamente via JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- PREMIUM CUSTOM MODAL -->
+  <div id="custom-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity duration-200">
+    <div class="w-full max-w-md p-6 rounded-2xl shadow-xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 text-slate-800 dark:text-white transform transition-transform duration-200 scale-95 animate-fade-in">
+      <h4 id="modal-title" class="text-lg font-bold mb-2 flex items-center gap-2">
+        <span class="text-indigo-500">❖</span> Alerta do Simulado
+      </h4>
+      <p id="modal-message" class="text-sm opacity-90 mb-6 leading-relaxed whitespace-pre-wrap">
+        Mensagem informativa aqui.
+      </p>
+      <div class="flex items-center justify-end space-x-2">
+        <button
+          id="modal-cancel-btn"
+          onclick="closeModal()"
+          class="px-4 py-2 text-xs font-bold rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition"
+        >
+          Cancelar
+        </button>
+        <button
+          id="modal-confirm-btn"
+          class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white transition"
+        >
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE DO SIMULADO -->
+  <script>
+    const PORTUGUESE_LINES = [
+      { num: "01", text: "João Eulalio, 82 anos, obedece a uma rotina rigorosa. Desde a juventude, levanta todos os" },
+      { num: "02", text: "dias ___ 4h30, sem recorrer a galo ou despertador, e começa a trabalhar sua roça. \"Consigo" },
+      { num: "03", text: "contar nos dedos as vezes em que não levantei a essa hora\", diz. Eulalio planta feijão, cebola," },
+      { num: "04", text: "amendoim, mandioca e pastoreia caprinos. Na Comunidade Quilombola Curral da Pedra, em" },
+      { num: "05", text: "Abaré (BA), comenta-se que ele é \"tão trabalhador que nem se casou\". Mora até hoje com a" },
+      { num: "06", text: "irmã, de 74 anos, na casa de taipa onde passaram a infância e onde o pai também foi criado." },
+      { num: "07", text: "" },
+      { num: "08", text: "\"Antes a terra aqui era muito boa. Tudo que plantava, brotava. Eu sigo fazendo como meus" },
+      { num: "09", text: "pais me ensinaram, mas agora a terra está estranha, não brota como antes\", diz Eulalio," },
+      { num: "10", text: "enquanto manuseia uma enxada. \"A qualidade do que plantamos, e que se torna comida nos" },
+      { num: "11", text: "nossos pratos, está pior. A quantidade de colheita está menor. Eu não sei o que está" },
+      { num: "12", text: "acontecendo\"." },
+      { num: "13", text: "" },
+      { num: "14", text: "Eulalio pode não saber, mas o Instituto Nacional de Pesquisas Espaciais (Inpe) e o Centro" },
+      { num: "15", text: "Nacional de Monitoramento e Alertas de Desastres Naturais (Cemaden) sabem. Em novembro" },
+      { num: "16", text: "de 2023, os dois institutos detectaram pela primeira vez a existência de clima árido no" },
+      { num: "17", text: "Brasil. A área afetada por esse fenômeno inédito é concentrada principalmente no sertão baiano" },
+      { num: "18", text: "e perpassa, de forma integral ou parcial, o território de doze cidades." },
+      { num: "19", text: "" },
+      { num: "20", text: "A aridez detectada pelos pesquisadores se espalha por uma área de $5.592,6\\text{ km}^2$ —" },
+      { num: "21", text: "aproximadamente quatro vezes o tamanho da cidade de São Paulo. Abaré, onde João Eulalio" },
+      { num: "22", text: "vive, já tem 34% de seu território degradado de forma crítica pela desertificação. É o maior" },
+      { num: "23", text: "percentual dentre os municípios atingidos. A lista é seguida por Chorrochó (23,6%), Macururé" },
+      { num: "24", text: "(14,5%), Juazeiro (10,9%), Sobradinho (10,89%) e Rodelas (10,67%)." },
+      { num: "25", text: "" },
+      { num: "26", text: "Para que os pesquisadores não sejam induzidos ___ falsas conclusões — como, por exemplo," },
+      { num: "27", text: "confundir o processo de desertificação com uma seca excepcionalmente forte —, esse" },
+      { num: "28", text: "levantamento compara imagens de satélites produzidas em intervalos de trinta anos, sendo" },
+      { num: "29", text: "possível diferenciar as mudanças consistentes ao longo do tempo e as episódicas. Essa" },
+      { num: "30", text: "metodologia começou a ser aplicada nos anos 1960. Desde 2005, contudo, o governo federal" },
+      { num: "31", text: "não produzia um estudo com base nelas. Foi para superar essa defasagem que o Ministério do" },
+      { num: "32", text: "Meio Ambiente encomendou a nova análise." },
+      { num: "33", text: "" },
+      { num: "34", text: "A paisagem dos municípios desertificados não é como alguns podem imaginar: um" },
+      { num: "35", text: "mundaréu de areia, com alguns poucos coqueiros e, aqui e ali, um oásis. São, em vez disso," },
+      { num: "36", text: "pequenas cidades interioranas onde a vida segue de forma mais ou menos normal. Ainda ___" },
+      { num: "37", text: "vegetação, mamíferos pastando e hortas com vegetais. Pessoas mais sensíveis sentem" },
+      { num: "38", text: "ressecamento nos lábios e nas mãos, como em Brasília, nos momentos mais duros da seca anual." }
+    ];
+
+    // Banco de Dados oficial e fidedigno de 50 Questões - Cargo 6 Geografia
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        number: "01",
+        section: "Língua Portuguesa",
+        text: "Com base na leitura do texto, qual é a principal evidência apontada por João Eulálio para justificar a mudança na qualidade de vida em sua comunidade?",
+        options: [
+          { letter: "A", text: "Aumento da população na Comunidade Quilombola Curral da Pedra." },
+          { letter: "B", text: "Dificuldade em acordar cedo para trabalhar na roça." },
+          { letter: "C", text: "Substituição do plantio de alimentos pela criação de caprinos." },
+          { letter: "D", text: "Diminuição da fertilidade do solo, o que leva a uma consequente queda na produção agrícola." },
+          { letter: "E", text: "Ocorrência de secas excepcionais nos últimos anos." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 2,
+        number: "02",
+        section: "Língua Portuguesa",
+        text: "No trecho \"A aridez detectada pelos pesquisadores se espalha por uma área de $5.592,6\\text{ km}^2$\" a expressão sublinhada exerce a função sintática de:",
+        underlinedPart: "pelos pesquisadores",
+        options: [
+          { letter: "A", text: "Objeto direto." },
+          { letter: "B", text: "Objeto indireto." },
+          { letter: "C", text: "Complemento nominal." },
+          { letter: "D", text: "Agente da passiva." },
+          { letter: "E", text: "Adjunto adverbial." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 3,
+        number: "03",
+        section: "Língua Portuguesa",
+        text: "Em relação aos efeitos de sentido presentes no trecho \"A paisagem dos municípios desertificados não é como alguns podem imaginar: um mundaréu de areia, com alguns poucos coqueiros e, aqui e ali, um oásis. São, em vez disso, pequenas cidades interioranas onde a vida segue de forma mais ou menos normal.\", assinale a alternativa correta.",
+        options: [
+          { letter: "A", text: "A figura de linguagem presente no trecho é a hipérbole, que oferece à paisagem real dos municípios características de lugares desertificados de forma exagerada." },
+          { letter: "B", text: "O trecho utiliza a comparação para criticar a visão simplista que algumas pessoas têm da desertificação." },
+          { letter: "C", text: "A descrição detalhada da paisagem visa criar um efeito de realismo, aproximando o leitor da realidade dos municípios afetados pela desertificação." },
+          { letter: "D", text: "O uso do ponto e vírgula após a palavra \"imaginar\" serve para enfatizar a diferença entre a imagem idealizada e a realidade da desertificação." },
+          { letter: "E", text: "O trecho utiliza a personificação para atribuir características humanas à paisagem dos municípios desertificados." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 4,
+        number: "04",
+        section: "Língua Portuguesa",
+        text: "Considerando a regência verbal e o acento indicativo de crase, assinale a alternativa que preenche, correta e respectivamente, as lacunas tracejadas das linhas 02, 26 e 36.",
+        contextNote: "Linha 02: 'levanta todos os dias ___ 4h30'; Linha 26: 'não sejam induzidos ___ falsas conclusões'; Linha 36: 'Ainda ___ vegetação...'",
+        options: [
+          { letter: "A", text: "há - a - à" },
+          { letter: "B", text: "às - a - há" },
+          { letter: "C", text: "as - à - à" },
+          { letter: "D", text: "às - à - a" },
+          { letter: "E", text: "as - à - há" }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 5,
+        number: "05",
+        section: "Língua Portuguesa",
+        text: "No trecho \"Eu sigo fazendo como meus pais me ensinaram, mas agora a terra está estranha, não brota como antes\", retirado do texto, se o pronome pessoal sublinhado fosse substituído por sua forma plural, quantas outras alterações seriam necessárias no trecho para manter a correta concordância?",
+        options: [
+          { letter: "A", text: "1." },
+          { letter: "B", text: "2." },
+          { letter: "C", text: "3. (sigo -> seguimos, meus -> nossos, me -> nos)" },
+          { letter: "D", text: "4." },
+          { letter: "E", text: "5." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 6,
+        number: "06",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "Analise as seguintes asserções e a relação proposta entre elas, tendo por referência o Decreto $n^{\\underline{o}}$ 1.171/1994, Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal:\n\nI. Pedro, servidor público federal civil, no exercício de suas atribuições, pode designar João, que também é servidor público, para a realização de atividade de seu interesse particular.\n\nPORQUE\n\nII. De acordo com o Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal, essa atuação se amolda em uma das regras deontológicas a serem observadas pelos servidores.",
+        options: [
+          { letter: "A", text: "As asserções I e II são proposições verdadeiras, e a II é uma justificativa da I." },
+          { letter: "B", text: "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa da I." },
+          { letter: "C", text: "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa." },
+          { letter: "D", text: "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira." },
+          { letter: "E", text: "As asserções I e II são proposições falsas." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 7,
+        number: "07",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "Beatriz é servidora pública de uma autarquia federal há seis meses, estando ainda em estágio probatório. Ocorre que, em razão de seu bom desempenho, ela foi chamada por seu superior para exercer a função de chefia em um setor da autarquia. Nos termos da Lei $n^{\\underline{o}}$ 8.112/1990, assinale a alternativa correta sobre o caso.",
+        options: [
+          { letter: "A", text: "Beatriz, mesmo em estágio probatório, poderá exercer quaisquer cargos de provimento em comissão ou funções de direção, chefia ou assessoramento no órgão ou entidade de lotação." },
+          { letter: "B", text: "Beatriz não pode exercer a função de chefia, pois ainda se encontra em estágio probatório." },
+          { letter: "C", text: "Apenas após 18 meses de exercício em sua função Beatriz poderá exercer a função de chefia." },
+          { letter: "D", text: "Para que Beatriz exerça a função de chefia, é necessária a autorização do Presidente da República." },
+          { letter: "E", text: "Beatriz poderá exercer a função de chefia após 36 meses no cargo." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 8,
+        number: "08",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "De acordo com o Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. Ao servidor é proibido desrespeitar a hierarquia, sendo-lhe vedado representar contra qualquer comprometimento indevido da estrutura em que se funda o Poder Estatal.\n\nII. O Código de Ética apresenta expressamente o dever do servidor público de apresentar-se ao trabalho com vestimentas adequadas ao exercício da função.\n\nIII. É vedado ao servidor público alterar o teor de documentos que deva encaminhar para providências.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas a assertiva III está correta." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 9,
+        number: "09",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "A Lei $n^{\\underline{o}}$ 11.892/2008 instituiu a Rede Federal de Educação Profissional, Científica e Tecnológica. Conforme a referida Lei, assinale a alternativa que apresenta corretamente uma das finalidades dos Institutos Federais.",
+        options: [
+          { letter: "A", text: "Elaborar insumos de pesquisa tecnológica para tornar o Estado brasileiro pioneiro na inovação em inteligência artificial." },
+          { letter: "B", text: "Criar mecanismos de aprendizados tradicionais e reconhecidamente eficientes a fim de preparar os alunos para o ingresso das melhores universidades do país." },
+          { letter: "C", text: "Ser referência na promoção de educação privada, desenvolvendo pesquisa e produção cultural." },
+          { letter: "D", text: "Constituir-se em centro de excelência na oferta do ensino de ciências, em geral, e de ciências aplicadas, em particular, estimulando o desenvolvimento de espírito crítico, voltado à investigação empírica." },
+          { letter: "E", text: "Promover a cooperação científica voltada para valores sociais, excetuando-se o empreendedorismo, por vedação legal, visto tratar-se de instituição pública sem fins lucrativos." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 10,
+        number: "10",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "Considerando os conceitos apresentados pelo Plano de Desenvolvimento Institucional (PDI) do Instituto Federal de Educação, Ciência e Tecnologia de Santa Catarina (IFSC) 2020/2024, assinale a alternativa INCORRETA.",
+        options: [
+          { letter: "A", text: "A visão do IFSC é ser instituição de excelência na educação profissional, científica e tecnológica, fundamentada na gestão participativa e na indissociabilidade entre ensino, pesquisa e extensão." },
+          { letter: "B", text: "Promover a inclusão e formar cidadãos por meio da educação profissional, científica e tecnológica é a missão do IFSC." },
+          { letter: "C", text: "Entre os valores da instituição, estão o compromisso social, a democracia, a ética e a sustentabilidade." },
+          { letter: "D", text: "Os macroprocessos, pelos quais a instituição cumpre sua missão, são classificados em finalísticos, de suporte e gerenciais." },
+          { letter: "E", text: "O modelo de gestão do IFSC leva em conta o principal objetivo dos institutos federais, centrado na formação prioritária na atuação acadêmica futura dos discentes." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 11,
+        number: "11",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "Analise as seguintes asserções e a relação proposta entre elas, tendo por referência o PDI do IFSC 2020/2024:\n\nI. A proposta de educação profissional e tecnológica do IFSC sustenta-se em uma concepção de educação integral do sujeito, cujo caráter é de totalidade, possibilitando a manifestação das individualidades, sem limitar-se apenas ao trabalho manual ou intelectual da atividade produtiva.\n\nPORQUE\n\nII. A formação sociocultural do indivíduo é o principal objetivo do IFSC, encontrando respaldo na orientação da instituição em formar cidadãos ideologicamente politizados.",
+        options: [
+          { letter: "A", text: "As asserções I e II são proposições verdadeiras, e a II é uma justificativa da I." },
+          { letter: "B", text: "As asserções I e II são proposições verdadeiras, mas a II não é uma justificativa da I." },
+          { letter: "C", text: "A asserção I é uma proposição verdadeira, e a II é uma proposição falsa." },
+          { letter: "D", text: "A asserção I é uma proposição falsa, e a II é uma proposição verdadeira." },
+          { letter: "E", text: "As asserções I e II são proposições falsas." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 12,
+        number: "12",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "Conforme Ramos (2014), analise as assertivas abaixo, assinalando V, se verdadeiras, ou F, se falsas.\n\n( ) Na primeira metade do século XX, a educação profissional foi fortemente marcada pela dualidade de um sistema que se voltava para as elites e outro para as classes populares.\n\n( ) Enquanto vigorou o projeto nacional-desenvolvimentista e a certeza do pleno emprego, preparar para o mercado de trabalho foi a principal finalidade da educação brasileira.\n\n( ) Uma nova concepção deve tomar a educação profissional como importante mediação no processo de construção de conhecimento científico-tecnológico na esfera nacional e da formação humana dos trabalhadores, na perspectiva de se tornarem dirigentes.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - V - F." },
+          { letter: "B", text: "V - F - V." },
+          { letter: "C", text: "V - V - V." },
+          { letter: "D", text: "F - F - V." },
+          { letter: "E", text: "F - F - F." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 13,
+        number: "13",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "De acordo com o Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal, em todos os órgãos e entidades da Administração Pública Federal direta, indireta autárquica e fundacional, ou em qualquer órgão ou entidade que exerça atribuições delegadas pelo Poder Público, deverá ser criada uma Comissão de Ética, tendo por atribuição:",
+        options: [
+          { letter: "A", text: "Orientar e aconselhar sobre a ética profissional do servidor, no tratamento com as pessoas e com o patrimônio público." },
+          { letter: "B", text: "Definir parâmetros éticos a serem seguidos pelas instituições em todos os níveis." },
+          { letter: "C", text: "Vincular a forma de atuação dos servidores às condutas estabelecidas como éticas, com força supralegal." },
+          { letter: "D", text: "Investigar desvios éticos e, comprovada a gravidade do caso, proceder à demissão do servidor ex officio." },
+          { letter: "E", text: "Escolher os servidores que se destacam com base em comportamentos éticos a fim de servirem de modelo para os demais, dentro da mesma categoria funcional." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 14,
+        number: "14",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "De acordo com a Lei $n^{\\underline{o}}$ 12.772/2012, Plano de Carreiras e Cargos do Magistério Federal, a avaliação especial de desempenho do docente em estágio probatório deverá considerar, EXCETO:",
+        options: [
+          { letter: "A", text: "Desempenho didático-pedagógico." },
+          { letter: "B", text: "Produtividade." },
+          { letter: "C", text: "Cumprimento dos deveres e obrigações do servidor público." },
+          { letter: "D", text: "Avaliação pela comissão de graduação." },
+          { letter: "E", text: "Adaptação do professor ao trabalho." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 15,
+        number: "15",
+        section: "Legislação e Contexto Histórico da EPCT",
+        text: "De acordo com o Plano de Carreiras e Cargos de Magistério Federal, _____________ é a passagem do servidor para o nível de vencimento imediatamente superior dentro de uma mesma classe, e _____________ é a passagem do servidor de uma _____________ para outra subsequente.\n\nAssinale a alternativa que preenche, correta e respectivamente, as lacunas do trecho acima.",
+        options: [
+          { letter: "A", text: "posse - estabilidade - classe" },
+          { letter: "B", text: "progressão - promoção - classe" },
+          { letter: "C", text: "nomeação - promoção - carreira" },
+          { letter: "D", text: "promoção - progressão - instituição" },
+          { letter: "E", text: "progressão - nomeação - carreira" }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 16,
+        number: "16",
+        section: "Conhecimentos Pedagógicos",
+        text: "Sobre o desenho universal para a aprendizagem, analise as assertivas abaixo:\n\nI. Surgiu na década de 1970, vindo do campo da Administração.\n\nII. É uma abordagem que apresenta princípios específicos e bem delineados.\n\nIII. Apresenta flexibilidade no uso dos conteúdos, que podem ser acessados em várias fontes.\n\nIV. Apesar de complexo, é intuitivo, e as instruções precisam ser claras, com objetivos bem estabelecidos.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I e II." },
+          { letter: "B", text: "Apenas II e III." },
+          { letter: "C", text: "Apenas III e IV." },
+          { letter: "D", text: "Apenas I, II e III." },
+          { letter: "E", text: "I, II, III e IV." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 17,
+        number: "17",
+        section: "Conhecimentos Pedagógicos",
+        text: "Em relação aos eixos estruturantes que a Política Nacional de Educação Digital (PNED) apresenta em seu art. 1º, analise as assertivas abaixo e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) A educação digital escolar tem como objetivo garantir a inserção da educação digital nos ambientes escolares.\n\n( ) A capacitação e a especialização digital objetivam capacitar os professores, desenvolvendo competências digitais para a plena implementação da educação digital.\n\n( ) A pesquisa e o desenvolvimento em tecnologias da informação inclusivas têm como objetivo desenvolver e promover tecnologias acessíveis e inclusivas.\n\n( ) A inclusão digital deverá ser desenvolvida dentro dos limites orçamentários e no âmbito de competência de cada órgão governamental envolvido.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "F - F - V - F." },
+          { letter: "B", text: "F - V - V - V." },
+          { letter: "C", text: "V - F - V - V." },
+          { letter: "D", text: "V - F - F - V." },
+          { letter: "E", text: "V - V - F - F." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 18,
+        number: "18",
+        section: "Conhecimentos Pedagógicos",
+        text: "São modalidades de cursos abrangidas pela educação profissional e tecnológica:\n\nI. Formação inicial e continuada ou qualificação profissional.\n\nII. Educação profissional técnica de nível médio.\n\nIII. Formação técnica industrial.\n\nIV. Educação profissional tecnológica de graduação e pós-graduação.\n\nV. Extensão educacional.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I e II." },
+          { letter: "B", text: "Apenas III e IV." },
+          { letter: "C", text: "Apenas I, II e IV." },
+          { letter: "D", text: "Apenas III, IV e V." },
+          { letter: "E", text: "I, II, III, IV e V." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 19,
+        number: "19",
+        section: "Conhecimentos Pedagógicos",
+        text: "Sobre a Pedagogia Histórico-Crítica, analise as assertivas abaixo:\n\nI. Empenha-se em compreender a questão educacional com base no desenvolvimento histórico-objetivo.\n\nII. Tem como base o materialismo histórico.\n\nIII. Seus pressupostos são os da concepção dialética da História.\n\nIV. Entende o professor como agente social.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I e IV." },
+          { letter: "B", text: "Apenas II e III." },
+          { letter: "C", text: "Apenas III e IV." },
+          { letter: "D", text: "Apenas I, II e III." },
+          { letter: "E", text: "I, II, III e IV." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 20,
+        number: "20",
+        section: "Conhecimentos Pedagógicos",
+        text: "Sobre a afetividade no processo de Educação de Jovens e Adultos (EJA), analise as assertivas abaixo:\n\nI. É o vínculo inicial que se estabelece entre o sujeito e as pessoas do ambiente, constituindo as manifestações iniciais de estados subjetivos.\n\nII. É conhecida como \"Pedagogia da Emoção\".\n\nIII. A produção do conhecimento é um processo que ocorre a partir da relação que se estabelece entre o sujeito e o objeto em questão.\n\nIV. O professor assume uma postura pedagógica sempre a favor do aluno.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I e II." },
+          { letter: "B", text: "Apenas I e IV." },
+          { letter: "C", text: "Apenas II e III." },
+          { letter: "D", text: "Apenas III e IV." },
+          { letter: "E", text: "I, II, III e IV." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 21,
+        number: "21",
+        section: "Conhecimentos Específicos",
+        text: "Sobre as camadas da Terra, de acordo com Ross (2019), analise as assertivas abaixo, assinalando V, se verdadeiras, ou F, se falsas.\n\n( ) A divisão da estrutura da Terra foi baseada em estudos sobre abalos sísmicos que aconteceram no oceano Atlântico.\n\n( ) O comportamento das ondas sísmicas modifica-se na passagem das diferentes camadas da Terra para outras, devido à natureza dos materiais.\n\n( ) Os conhecimentos sobre o interior da Terra avançaram devido à utilização de métodos indiretos, tais como análise dos periódicos abalos sísmicos, estudos sobre vulcanismo e pesquisas sobre os fundos oceânicos.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - F - F." },
+          { letter: "B", text: "V - V - F." },
+          { letter: "C", text: "V - F - V." },
+          { letter: "D", text: "F - V - V." },
+          { letter: "E", text: "F - F - V." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 22,
+        number: "22",
+        section: "Conhecimentos Específicos",
+        text: "Conforme Suertegaray (2005), sobre a constituição histórica da ciência geográfica, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. A construção da ciência geográfica no século XIX foi marcada pelas ideias hegemônicas advindas da visão positivista do conhecimento, mas também foi influenciada pelo historicismo e pelo funcionalismo/estruturalismo.\n\nII. A Geografia Clássica está centrada na análise de processos espaciais focados nos problemas de ordem económica, ambiental e social tendo como objetivo a reconstrução da Europa pós-Segunda Guerra Mundial. Os principais exemplos da Geografia Clássica são a Teoria dos Círculos Concêntricos e a Teoria dos Lugares Centrais.\n\nIII. Na década de 1970, diante das críticas à Geografia Clássica, outros métodos despontam na ciência geográfica, como a fenomenologia. O método fenomenológico é dedutivo e empírico.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 23,
+        number: "23",
+        section: "Conhecimentos Específicos",
+        text: "O sensoriamento remoto é amplamente utilizado para obter informações sobre objetos que estão distantes e com os quais não se tem contato físico. Sobre o sensoriamento remoto, analise as assertivas abaixo:\n\nI. Um exemplo de sensoriamento remoto é o por infravermelho, que produz imagens tendo como base a temperatura dos objetos da superfície da Terra.\n\nII. O avanço tecnológico permitiu projetar sensores remotos, que são carregados por satélites, e através dos quais é possível capturar comprimentos de ondas longas, não sendo possível capturar comprimentos de ondas curtas.\n\nIII. Nos primeiros tipos de sensoriamento remoto, eram utilizados balões e aeronaves para realizar fotografias áreas.",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas II." },
+          { letter: "C", text: "Apenas I e II." },
+          { letter: "D", text: "Apenas I e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 24,
+        number: "24",
+        section: "Conhecimentos Específicos",
+        text: "Segundo Fitz (2008), sobre as projeções cartográficas, analise as assertivas abaixo, assinalando V, se verdadeiras, ou F, se falsas.\n\n( ) Projeções azimutais não conservam áreas, ângulos e distâncias.\n\n( ) Projeções equivalentes mantêm as áreas representadas, isso é, não as deformam.\n\n( ) Projeções equidistantes não possuem deformações lineares.\n\n( ) Projeções afiláticas mantêm a verdadeira forma das áreas representadas nos mapas.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - F - V - F." },
+          { letter: "B", text: "V - V - F - F." },
+          { letter: "C", text: "F - V - V - F." },
+          { letter: "D", text: "F - F - V - V." },
+          { letter: "E", text: "V - V - F - F." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 25,
+        number: "25",
+        section: "Conhecimentos Específicos",
+        text: "Sobre a relação entre urbanização, globalização e questões socioambientais contemporâneas, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. O processo de globalização promove o comprometimento entre as demandas produtivas supranacionais e a escala local, contribuindo para a prevenção de riscos de desastres naturais.\n\nII. Nas últimas décadas, o processo de urbanização nos grandes centros urbanos tem priorizado as funções ecológicas para diminuir os efeitos do processo de globalização, que transforma o ambiente em mercadoria agregadora de valor.\n\nIII. Nos últimos anos, o processo de urbanização tem evitado a expansão das cidades para áreas nas quais seja necessário derrubar florestas, construir moradias em encostas e perto de mananciais.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 26,
+        number: "26",
+        section: "Conhecimentos Específicos",
+        text: "Segundo Corrêa (2022), a respeito das definições de espaço geográfico na história do pensamento geográfico, é INCORRETO afirmar que:",
+        options: [
+          { letter: "A", text: "Na Geografia Teorético-Quantitativa, os conceitos que despontam são de território e paisagem, portanto, o conceito de espaço geográfico continua secundário na ciência geográfica." },
+          { letter: "B", text: "Na Geografia Tradicional, os conceitos privilegiados eram os de paisagem e região." },
+          { letter: "C", text: "O espaço geográfico não se constituiu em um conceito da Geografia Tradicional, apesar de estar presente na obra de Ratzel." },
+          { letter: "D", text: "Na obra de Hartshorne, referência da Geografia Tradicional, o espaço é sinônimo de receptáculo que apenas abriga as coisas." },
+          { letter: "E", text: "Na Geografia Teorético-Quantitativa, o espaço é abordado sob duas noções que não são excludentes: de planície isotrópica e de representação matricial." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 27,
+        number: "27",
+        section: "Conhecimentos Específicos",
+        text: "Conforme Abreu (2008), acerca do papel das cidades no período da colonização portuguesa no Brasil, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. As cidades no período colonial brasileiro, em contraste com o período colonial da América Espanhola, tinham um papel central como núcleo de controle do território conquistado pelos portugueses.\n\nII. O processo de colonização portuguesa no Brasil encontrou civilizações que já tinham uma base urbana preexistente centrada na mineração e na circulação de metais preciosos.\n\nIII. O processo de colonização portuguesa, a partir de 1573, foi centrado na prática de fundação de cidades através da promulgação das \"Ordenações de descobrimento e de povoamento de Felipe II\", também chamadas de \"Lei das Índias\".",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 28,
+        number: "28",
+        section: "Conhecimentos Específicos",
+        text: "As rochas são o resultado da união de minerais. Sobre as rochas e suas diferentes classificações, analise as assertivas abaixo, assinalando V, se verdadeiras, ou F, se falsas.\n\n( ) Rochas que têm minerais agregados que pertencem à mesma espécie mineralógica são chamadas de pluriminerálicas.\n\n( ) Uma das rochas vulcânicas mais abundantes no planeta Terra é o basalto, cuja composição química é sílica.\n\n( ) Para a formação de uma rocha sedimentar, é necessário que exista uma rocha anterior, que pode ter diferentes classificações: ígneas, metamórficas e até mesmo outra rocha sedimentar.\n\n( ) Uma rocha sedimentar é constituída por clastos preexistentes, por isso é chamada de clástica. As rochas sedimentares, por passarem pelo processo de litificação, têm a consistência dura das rochas ígneas, podendo ter exceções.",
+        options: [
+          { letter: "A", text: "V - F - F - V." },
+          { letter: "B", text: "V - V - F - F." },
+          { letter: "C", text: "V - F - V - F." },
+          { letter: "D", text: "F - V - F - V." },
+          { letter: "E", text: "F - F - V - F." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 29,
+        number: "29",
+        section: "Conhecimentos Específicos",
+        text: "No Censo de 2022, realizado pelo Instituto Brasileiro de Geografia e Estatística (IBGE), foram levantadas informações sobre a população residente no Brasil. Referente aos dados relativos às populações indígenas brasileiras, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. As populações indígenas que residem em terras indígenas têm idade mediana de 25 anos, 10 anos menos do que a população não indígena residente no Brasil.\n\nII. O Acre apresenta a maior idade mediana entre a população indígena: 45 anos.\n\nIII. A região Norte apresenta o menor índice de envelhecimento da população indígena: 19 pessoas com 60 anos ou mais para cada 100 indígenas de até 14 anos de idade.\n\nIV. O maior peso percentual de indígenas concentra-se na faixa de idade entre zero e 14 anos (29,95%). Em terras indígenas, essa faixa de idade chega a 40,54%.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas III e IV estão corretas." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 30,
+        number: "30",
+        section: "Conhecimentos Específicos",
+        text: "Os movimentos migratórios têm diferentes classificações, entre eles, as em relação à direção dos deslocamentos. De acordo com Dantas, Morais e Fernandes (2011), são exemplos de movimentos migratórios classificados quanto à direção dos deslocamentos:\n\nI. Migrações externas que ocorreram no decorrer do século XIX e na primeira metade do século XX, com grandes movimentos migratórios de deslocamentos de europeus e asiáticos para a América e a Oceania, sendo que, de forma geral, os chineses elegeram como destino o México, os indianos, as Guianas, e os japoneses, os Estados Unidos.\n\nII. Migrações internas do tipo sazonais, como os deslocamentos de trabalhadores das regiões semiáridas do sul do Saara, no continente Africano, para áreas úmidas na época da colheita de cacau e café.\n\nIII. Migrações internas do tipo pendulares, como o movimento dos \"transfronteiriços\", onde trabalhadores atravessam as fronteiras entre dois países para trabalhar ou utilizar serviços.",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas III." },
+          { letter: "C", text: "Apenas I e II." },
+          { letter: "D", text: "Apenas II e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 31,
+        number: "31",
+        section: "Conhecimentos Específicos",
+        text: "De acordo com Lencioni (2008), a metrópole moderna é caracterizada quanto à rede como _____________ e a metrópole contemporânea como _____________. Quanto à aglomeração, a metrópole moderna é classificada como _____________ e a metrópole contemporânea como _____________.",
+        options: [
+          { letter: "A", text: "anastomosada - hierárquica - indefinida - dispersa" },
+          { letter: "B", text: "hierárquica - fragmentada - dispersa - definida" },
+          { letter: "C", text: "hierárquica - anastomosada - concentrada - dispersa" },
+          { letter: "D", text: "anastomosada - hierárquica - concentrada - indefinida" },
+          { letter: "E", text: "policêntrica - anastomosada - definida - concentrada" }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 32,
+        number: "32",
+        section: "Conhecimentos Específicos",
+        text: "Com base nos conceitos básicos de Pedologia, analise o trecho abaixo:\n\n\"Pode ser considerado como um perfil de solo incompleto. Compreendendo apenas os horizontes A, E e B, os quais evidenciam as ações dos processos e dos mecanismos de formação dos solos. Embora a definição seja simples, é um conceito que, algumas vezes, ocasiona muita discordância no exame de solos no campo, devido à dificuldade de distinguir precisamente o seu limite inferior, isto é, quais características são influenciadas pelos processos pedogenéticos e pelos processos geoquímicos\" (PALMIERI, F.; OLMOS ITURRI LARACH, J. Pedologia e Geomorfologia. In: GUERRA, A.J.T.; CUNHA, S.B. (org.). Geomorfologia e Meio Ambiente. Rio de Janeiro: Bertrand Brasil, 1996).",
+        options: [
+          { letter: "A", text: "Solum." },
+          { letter: "B", text: "Solo." },
+          { letter: "C", text: "Horizonte de solo." },
+          { letter: "D", text: "Pedon." },
+          { letter: "E", text: "Polipedon." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 33,
+        number: "33",
+        section: "Conhecimentos Específicos",
+        newsReport: {
+          headline: "Chuvas no RS provocaram o maior evento de movimentos de solo e rocha nas encostas já ocorrido no Brasil",
+          body: "Um mapeamento realizado pela UFRGS estima que as chuvas que afetaram o Rio Grande do Sul entre os dias 27 de abril e 14 de maio provocaram o maior evento de movimentos de solo e rocha nas encostas já ocorrido no Brasil. Conforme nota técnica divulgada pela Universidade, o Estado soma mais de 5 mil cicatrizes de movimentos de massa em função das precipitações de maio. Até o momento, o grupo responsável pelo estudo analisou 40% das amostras. O trabalho se iniciou no dia 4 de maio e a tendência é que o número aumente ainda mais e se aproxime dos 12 mil.\n\n(Disponível em: www.correiodopovo.com.br/notícias/cidades/chuvas-no-rs-provocaram-o-maior-evento-de-movimentos-de-solo-e-rocha-nas-encostas-já-ocorrido-no-brasil-diz-ufrgs-1.1505505 texto adaptado especialmente para esta prova)."
+        },
+        text: "Sobre os movimentos de massa, de acordo com Fernandes e Amaral (2000), analise as assertivas abaixo e assinale a alternativa correta.\n\nI. O Brasil está sujeito a movimentos de massa em encostas por suas condições climáticas e grandes extensões de maciços montanhosos.\n\nII. Os movimentos de massa que ocorrem no Brasil são de origem natural, visto que os provenientes de ações antrópicas ainda não foram registrados no território brasileiro.\n\nIII. Programa criado pelas Organizações das Nações Unidas (ONU) em 1990, o Decênio para Redução dos Desastres Naturais permitiu que as grandes cidades brasileiras adotassem uma série de protocolos para evitar os movimentos de massa por ação antrópica; por isso, não há relatos de movimentos de massa de origem antrópica no Brasil.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 34,
+        number: "34",
+        section: "Conhecimentos Específicos",
+        text: "Quanto ao bioma brasileiro Cerrado, segundo Coutinho (2016), analise as assertivas abaixo e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) Os solos predominantes são do tipo latossolo e têm como características a cor vermelha ou vermelho-amarelada, com texturas que vão de arenosas a argilosas, sendo praticamente destituídos de esqueleto (pedras).\n\n( ) O relevo plano e suas propriedades físicas credenciam esses solos para a agricultura. O lençol freático é permanente, embora sua profundidade flutue um pouco durante as estações do ano, o que garante o suprimento d'água para as plantas com raízes profundas.\n\n( ) O fogo de origem antropogênica é o único fator de grande importância na ecologia desse bioma.\n\n( ) Segundo o IBGE, entre os anos de 2000 a 2018, ocorreu a expansão acelerada da agricultura com substituição da vegetação campestre e florestal dando lugar à pastagem com manejo e área agrícola. Em 2018, 44,61% das áreas agrícolas e 42,73% das áreas de silvicultura do Brasil encontravam-se no Cerrado.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - F - F - V." },
+          { letter: "B", text: "V - V - F - V." },
+          { letter: "C", text: "V - F - V - F." },
+          { letter: "D", text: "F - V - F - F." },
+          { letter: "E", text: "F - F - V - V." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 35,
+        number: "35",
+        section: "Conhecimentos Específicos",
+        text: "Conforme Ab'Saber (1977 apud Suertegaray, 2000), são \"processos parciais de todos aqueles fatos pontuais ou areolares, suficientemente radicais para criar _____________ degradações irreversíveis da paisagem e dos tecidos ecológicos naturais\" (SUERTEGARAY, D. M. A. Desertificação: Recuperação e Desenvolvimento Sustentável. In: GUERRA, J. A. T.; CUNHA, S. (Org.). Geomorfologia e Ambiente. Rio de Janeiro: Bertrand Brasil, 2000).",
+        options: [
+          { letter: "A", text: "denudação" },
+          { letter: "B", text: "acumulação" },
+          { letter: "C", text: "desertificação" },
+          { letter: "D", text: "arenização" },
+          { letter: "E", text: "savanização" }
+        ],
+        correctAnswer: "C"
+      },
+      {
+        id: 36,
+        number: "36",
+        section: "Conhecimentos Específicos",
+        text: "Sobre o relevo do fundo oceânico, de acordo com Ross (2019), analise as assertivas abaixo:\n\nI. Divide-se em duas grandes unidades: a margem continental e as bacias oceânicas.\n\nII. A margem continental corresponde aos terrenos submarinos, que apresentam profundidades modestas e estão associados à parte da crosta siálica que se encontra submersa.\n\nIII. As bacias oceânicas são verdadeiras cadeias de montanhas submersas, cujas partes mais elevadas se encontram entre 1.000 a 2.000 m abaixo da superfície das águas.",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas II." },
+          { letter: "C", text: "Apenas III." },
+          { letter: "D", text: "Apenas I e II." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 37,
+        number: "37",
+        section: "Conhecimentos Específicos",
+        text: "Segundo Ross (2019), sobre o relevo terrestre e as forças endógenas e exógenas que o formam, é INCORRETO afirmar que:",
+        options: [
+          { letter: "A", text: "As forças endógenas são geradoras das grandes formas estruturais do relevo, e as exógenas são as responsáveis pelas formas esculturais." },
+          { letter: "B", text: "Na geração das formas do relevo terrestre, as forças endógenas podem ser ativas e passivas, sendo que as endógenas ativas se manifestam através da tectônica de placas." },
+          { letter: "C", text: "As forças endógenas passivas são representadas pelos diferentes tipos de rochas e os diferentes modos como estas estão arranjadas estruturalmente na superfície da Terra." },
+          { letter: "D", text: "Os processos endógenos ativos, orogênese e epirogênese, são movimentos articulados, sendo que a orogênese e a epirogênese são produto da deriva continental e do choque entre as placas tectônicas." },
+          { letter: "E", text: "A orogênese corresponde a movimentos lentos e generalizados da crosta continental, que sofre soerguimentos ou abaixamentos amplos." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 38,
+        number: "38",
+        section: "Conhecimentos Específicos",
+        text: "Sobre as camadas da atmosfera da Terra, de acordo com Mendonça e Danni-Oliveira (2007), a _____________ encontra-se em uma zona de rarefação do ar, o que diminui a capacidade de seus gases reterem energia solar, por isso ocorre queda de temperatura.",
+        options: [
+          { letter: "A", text: "mesosfera" },
+          { letter: "B", text: "exosfera" },
+          { letter: "C", text: "termosfera" },
+          { letter: "D", text: "estratosfera" },
+          { letter: "E", text: "troposfera" }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 39,
+        number: "39",
+        section: "Conhecimentos Específicos",
+        text: "De acordo com Ross (2019), sobre as características dos três tipos de unidades geomorfológicas do relevo brasileiro, analise as assertivas abaixo e assinale a alternativa correta.\n\nI. Os planaltos em bacias sedimentares não são rodeados por depressões do tipo periféricas ou marginais.\n\nII. Na proposta de identificação das macrounidades do relevo brasileiro elaborada por Ross, o Brasil possui as seguintes planícies: Planície do Rio Amazonas, Planície do Rio Araguaia, Planície e Pantanal Mato-Grossense, Planície da Lagoa dos Patos e Mirim e planícies e tabuleiros litorâneos.\n\nIII. A depressão periférica da borda leste da bacia do Paraná apresenta modelados diversos em função da influência tectônica, da variação litológica e dos graus de atuação dos processos erosivos dos mais variados ambientes paleoclimáticos.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas as assertivas I e II estão corretas." },
+          { letter: "E", text: "Apenas as assertivas II e III estão corretas." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 40,
+        number: "40",
+        section: "Conhecimentos Específicos",
+        text: "A respeito das feições da morfologia litorânea, segundo Torres, Marques Neto e Menezes (2012), o _____________ é um acidente de relevo submarino que constitui um rochedo que, por vezes, aflora próximo aos litorais, formando ilhas, e o _____________ são faixas de areia e seixos desenvolvidas pela deposição de correntes litorâneas entre a costa e uma ilha e que pode ser submersa em maré alta (TORRES, Fillipe Tamiozzo Pereira; MARQUES NETO, Roberto; MENEZES, Sebastião de Oliveira. Introdução à Geomorfologia. São Paulo: Cengage Learning, 2012).",
+        options: [
+          { letter: "A", text: "tômbolo - ilhote" },
+          { letter: "B", text: "abrolho - tômbolo" },
+          { letter: "C", text: "dique - abrolho" },
+          { letter: "D", text: "tômbolo - dique" },
+          { letter: "E", text: "ilhote - abrolho" }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 41,
+        number: "41",
+        section: "Conhecimentos Específicos",
+        text: "De acordo com Torres, Neto e Menezes (2012), sobre fisiografia fluvial, analise as assertivas abaixo, assinalando V, se verdadeiras, ou F, se falsas.\n\n( ) O leito fluvial menor corresponde à parte por onde correm as cheias mais elevadas e as enchentes.\n\n( ) A condição básica para existência de um canal reto está associada a um leito rochoso homogêneo que oferece igualdade de resistência à atuação das águas.\n\n( ) Os canais anastomosados são muito comuns em ambientes glaciais, associados a leques aluviais ou relevos sujeitos a movimentos tectônicos.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - F - F." },
+          { letter: "B", text: "V - V - F." },
+          { letter: "C", text: "V - F - V." },
+          { letter: "D", text: "F - V - V." },
+          { letter: "E", text: "F - F - V." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 42,
+        number: "42",
+        section: "Conhecimentos Específicos",
+        text: "Segundo Torres, Neto e Menezes (2012) e de acordo com a classificação para bacias hidrográficas de Christofoletti (1980), sobre as características das bacias hidrográficas, analise as assertivas abaixo:\n\nI. Endorreicas: escoam diretamente no mar.\n\nII. Exorreicas: estão localizadas em áreas cársticas.\n\nIII. Arreicas: ocorrem quando não há qualquer estruturação em bacias, como nas áreas desérticas.\n\nQuais estão INCORRETAS?",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas II." },
+          { letter: "C", text: "Apenas III." },
+          { letter: "D", text: "Apenas I e II." },
+          { letter: "E", text: "Apenas II e III." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 43,
+        number: "43",
+        section: "Conhecimentos Específicos",
+        text: "A respeito do processo de criação de regiões metropolitanas no Brasil, de acordo com Souza (2005), analise as assertivas abaixo e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) Na década de 1970, foram criadas nove regiões metropolitanas no Brasil, entre elas: Recife, Porto Alegre e Florianópolis.\n\n( ) A criação das regiões metropolitanas na década de 1970 tinha como objetivo a \"geopolítica interna\" do regime militar instalado em 1964. Essa criação se deu pela égide do centralismo e autoritarismo.\n\n( ) A criação das regiões metropolitanas, a partir da Constituição de 1988, passou da União para os Estados e possibilitou a adoção de soluções mais adaptadas à realidade local e regional de forma mais democrática.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "F - V - V." },
+          { letter: "B", text: "F - F - V." },
+          { letter: "C", text: "V - F - F." },
+          { letter: "D", text: "V - V - F." },
+          { letter: "E", text: "V - F - V." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 44,
+        number: "44",
+        section: "Conhecimentos Específicos",
+        text: "Sobre as deposições ácidas, popularmente conhecidas como chuvas ácidas, de acordo com Christopherson e Birkeland (2017), analise as assertivas abaixo:\n\nI. Podem ocorrer como neve ácida, fenômeno que foi constatado na década de 1980 no arquipélago de Svalbard.\n\nII. Causam problemas ambientais que afetam os solos, pois matam micro-organismos, provocando o declínio de nutrientes nos solos atingidos.\n\nIII. Provocaram impactos ambientais nas florestas da Europa Oriental devido à sua longa história com queima de carvão e à densidade de atividade industrial.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas II." },
+          { letter: "C", text: "Apenas III." },
+          { letter: "D", text: "Apenas II e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 45,
+        number: "45",
+        section: "Conhecimentos Específicos",
+        text: "Sobre os combustíveis fósseis, segundo Haesbaert e Porto-Gonçalves (2006), analise as assertivas abaixo e assinale V, se verdadeiras, ou F, se falsas.\n\n( ) O capitalismo deve seu desenvolvimento aos combustíveis fósseis: carvão, petróleo e gás.\n\n( ) As reservas estadunidenses de petróleo ainda são suficientes para suas demandas territoriais.\n\n( ) Os Estados Unidos realizaram tentativas de manter o controle das reservas de combustíveis fósseis em outros países, por exemplo, na América Latina e no Caribe, em que exerceram pressão para privatizar o gás boliviano.\n\nA ordem correta de preenchimento dos parênteses, de cima para baixo, é:",
+        options: [
+          { letter: "A", text: "V - F - V." },
+          { letter: "B", text: "V - F - F." },
+          { letter: "C", text: "V - V - F." },
+          { letter: "D", text: "F - V - V." },
+          { letter: "E", text: "F - F - V." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 46,
+        number: "46",
+        section: "Conhecimentos Específicos",
+        text: "De acordo com Fernandes et al. (2014), sobre o espaço agrário brasileiro, é correto afirmar que:",
+        options: [
+          { letter: "A", text: "O agronegócio no Brasil se constitui em um poder hegemônico que determina o planejamento da agricultura e subalterniza os camponeses, responsáveis pela maior parte da produção dos alimentos destinados à economia doméstica." },
+          { letter: "B", text: "Apesar de o Brasil ser um produtor de soja, café, açúcar, carne, frango, feijão, laranja e fumo, não é considerado o produtor mundial desses produtos." },
+          { letter: "C", text: "O Brasil possui dimensões continentais que, nos últimos anos, tornaram possível reduzir um dos problemas históricos do país: a concentração fundiária." },
+          { letter: "D", text: "A estrutura fundiária brasileira tem sua concentração de terras sob o domínio da agricultura familiar." },
+          { letter: "E", text: "No Brasil, a agricultura familiar controla a maior parte dos recursos do crédito agrícola, monopolizando os mercados em todas as escalas." }
+        ],
+        correctAnswer: "A"
+      },
+      {
+        id: 47,
+        number: "47",
+        section: "Conhecimentos Específicos",
+        text: "Analise as assertivas a seguir a respeito das práticas de ensino em Geografia a partir de uma perspectiva socioconstrutivista, conforme Cavalcanti (2012):\n\nI. São \"fórmulas de como dar uma boa aula\" sem levar em consideração o espaço geográfico em que os professores e os alunos estão inseridos.\n\nII. São treinamentos preparatórios que capacitam os estudantes para a realização de concursos vestibulares por meio da memorização de conteúdos.\n\nIII. São ações que propiciam atividade mental e física, levando em consideração as vivências dos alunos como uma dimensão do conhecimento.\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas III." },
+          { letter: "C", text: "Apenas I e II." },
+          { letter: "D", text: "Apenas II e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "B"
+      },
+      {
+        id: 48,
+        number: "48",
+        section: "Conhecimentos Específicos",
+        text: "Para Harvey (1989), são características da acumulação flexível:\n\nI. Apoiar-se na rigidez dos processos de trabalho, do mercado e dos padrões de consumo.\n\nII. Inovação em setores de produção, em maneiras de fornecer serviços financeiros, em mercados, tecnológica e organizacional.\n\nIII. Envolve rápidas mudanças dos padrões de desenvolvimento desigual, tanto entre setores como entre regiões, como, por exemplo, um vasto movimento no emprego do chamado \"setor de serviços\".\n\nQuais estão corretas?",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas III." },
+          { letter: "C", text: "Apenas I e II." },
+          { letter: "D", text: "Apenas II e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "D"
+      },
+      {
+        id: 49,
+        number: "49",
+        section: "Conhecimentos Específicos",
+        text: "Segundo Castro (2005), analise as assertivas abaixo sobre o processo de globalização e assinale a alternativa correta.\n\nI. A globalização é um processo que se intensificou na década de 1970 com avanços tecnológicos aplicados à informática e às telecomunicações, principalmente para melhorar a vida da população de baixa renda.\n\nII. O processo de globalização gira em torno dos avanços tecnológicos e dos benefícios sociais que as grandes corporações proporcionaram às populações dos países em desenvolvimento.\n\nIII. O processo de globalização pode ser resumido em dois polos de debate: um que opõe a existência ou não de uma economia global e outro que debate sobre a ação ou a desaparição do Estado-nação.",
+        options: [
+          { letter: "A", text: "Todas as assertivas estão corretas." },
+          { letter: "B", text: "Todas as assertivas estão incorretas." },
+          { letter: "C", text: "Apenas a assertiva I está correta." },
+          { letter: "D", text: "Apenas a assertiva II está correta." },
+          { letter: "E", text: "Apenas a assertiva III está correta." }
+        ],
+        correctAnswer: "E"
+      },
+      {
+        id: 50,
+        number: "50",
+        section: "Conhecimentos Específicos",
+        text: "Sobre os blocos regionais, segundo Castro (2005), analise as assertivas abaixo:\n\nI. A formação de blocos regionais busca a remoção de barreiras de comércio entre os países participantes e a busca de mecanismos de cooperação e coordenação entre eles.\n\nII. A integração entre os países participantes dos blocos regionais se dá em diferentes etapas, começando pela negociação de uma zona de livre comércio, onde os bens podem circular livremente, sem a existência de barreiras tarifárias e técnicas (padrões diferentes), de saúde (controle sanitário), fiscais (impostos ou taxas discriminatórios) e físicas (controle das fronteiras), podendo chegar à união monetária.\n\nIII. As estatísticas sobre o comércio internacional já mostram que a maior parte das transações comerciais de importação/exportação tem se dado fora dos blocos regionais.",
+        options: [
+          { letter: "A", text: "Apenas I." },
+          { letter: "B", text: "Apenas III." },
+          { letter: "C", text: "Apenas I e II." },
+          { letter: "D", text: "Apenas II e III." },
+          { letter: "E", text: "I, II e III." }
+        ],
+        correctAnswer: "C"
+      }
+    ];
+
+    let userAnswers = {};
+    let solved = {};
+    let activeSection = "all";
+    let searchQuery = "";
+    let showPassage = true;
+    let isDarkMode = false;
+    let overallReview = false;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPassageLines();
+      
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        toggleDarkMode();
+      }
+
+      updateAppUI();
+    });
+
+    function renderPassageLines() {
+      const container = document.getElementById('passage-lines-container');
+      container.innerHTML = PORTUGUESE_LINES.map(line => `
+        <div class="flex hover:bg-indigo-500/5 py-1.5 rounded px-2 transition-colors whitespace-nowrap">
+          <span class="w-10 text-indigo-400 dark:text-indigo-500 select-none font-bold text-right mr-4 border-r pr-3 border-slate-200 dark:border-slate-800">
+            ${line.num || " "}
+          </span>
+          <span class="flex-1 ${line.text ? 'text-slate-800 dark:text-slate-200' : 'h-4'}">
+            ${line.text}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function handleSearch(query) {
+      searchQuery = query;
+      updateAppUI();
+    }
+
+    function getFilteredQuestions() {
+      return QUESTIONS_DATA.filter(q => {
+        const matchSection = activeSection === "all" || q.section === activeSection;
+        const matchSearch = q.text.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                            q.number.includes(searchQuery) ||
+                            q.options.some(opt => opt.text.toLowerCase().includes(searchQuery.toLowerCase()));
+        return matchSection && matchSearch;
+      });
+    }
+
+    function updateAppUI() {
+      const filtered = getFilteredQuestions();
+
+      // Exibição condicional do texto base
+      const textCard = document.getElementById('passage-panel-card');
+      const hasPortugueseVisible = activeSection === "Língua Portuguesa" || filtered.some(q => q.id <= 5);
+      if (hasPortugueseVisible && showPassage) {
+        textCard.classList.remove('hidden');
+      } else {
+        textCard.classList.add('hidden');
+      }
+
+      renderQuestionsList(filtered);
+      calculateStats();
+
+      // Ajustado com validação de existência para evitar erros de ponteiro nulo
+      const countEl = document.getElementById('visible-questions-count');
+      if (countEl) {
+        countEl.innerText = filtered.length;
+      }
+      
+      // Reprocessar fórmulas matemáticas
+      if (window.MathJax) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function renderQuestionsList(questions) {
+      const listRoot = document.getElementById('questions-list-root');
+      
+      if (questions.length === 0) {
+        listRoot.innerHTML = `
+          <div class="p-12 text-center rounded-2xl border border-slate-200 bg-white dark:bg-slate-800 dark:border-slate-700 transition-colors">
+            <p class="text-slate-500 text-sm font-medium">Nenhuma questão encontrada com os filtros selecionados.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listRoot.innerHTML = questions.map(q => {
+        const selectedLetter = userAnswers[q.id];
+        const isSolved = solved[q.id];
+        const isCorrect = isSolved && selectedLetter === q.correctAnswer;
+
+        let cardBorderClass = isDarkMode ? 'border-slate-800 bg-slate-800/90' : 'border-slate-200 bg-white shadow-md hover:border-slate-300';
+        if (isSolved) {
+          cardBorderClass = isCorrect 
+            ? (isDarkMode ? 'bg-emerald-950/20 border-emerald-500/50 shadow-lg' : 'bg-emerald-50/70 border-emerald-300 shadow-md')
+            : (isDarkMode ? 'bg-rose-950/20 border-rose-500/50 shadow-lg' : 'bg-rose-50/70 border-rose-300 shadow-md');
+        }
+
+        let statusBadgeHtml = '';
+        if (isSolved) {
+          statusBadgeHtml = isCorrect
+            ? `<span class="px-3 py-1 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">✔ Correta</span>`
+            : `<span class="px-3 py-1 text-xs font-bold rounded-full bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-400">✘ Incorreta</span>`;
+        } else if (selectedLetter) {
+          statusBadgeHtml = `<span class="px-3 py-1 text-xs font-bold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/30 dark:text-indigo-400">Selecionada</span>`;
+        } else {
+          statusBadgeHtml = `<span class="px-3 py-1 text-xs font-bold rounded-full bg-slate-100 text-slate-500 dark:bg-slate-700 dark:text-slate-400">Pendente</span>`;
+        }
+
+        let newsReportHtml = '';
+        if (q.id === 33 && q.newsReport) {
+          newsReportHtml = `
+            <div class="mb-5 p-5 rounded-2xl border border-indigo-100 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 transition-colors">
+              <span class="text-xs font-bold text-indigo-500 dark:text-indigo-400 uppercase block mb-1">Texto de Apoio da Questão:</span>
+              <h4 class="font-extrabold text-base text-slate-850 dark:text-slate-100 mb-2 leading-tight">${q.newsReport.headline}</h4>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">${q.newsReport.body}</p>
+            </div>
+          `;
+        }
+
+        let formattedText = q.text;
+        if (q.underlinedPart) {
+          const parts = q.text.split(q.underlinedPart);
+          formattedText = `${parts[0]}<u class="font-extrabold underline decoration-indigo-500 text-indigo-600 dark:text-indigo-400">${q.underlinedPart}</u>${parts[1]}`;
+        }
+
+        const optionsHtml = q.options.map(opt => {
+          const isOptionSelected = selectedLetter === opt.letter;
+          const isOptionCorrect = opt.letter === q.correctAnswer;
+
+          let optClass = isDarkMode ? 'border-slate-700 hover:bg-slate-700/40 text-slate-200' : 'border-slate-200 hover:bg-slate-50 text-slate-800';
+          let badgeClass = isDarkMode ? 'bg-slate-700 text-slate-400' : 'bg-slate-100 text-slate-500';
+
+          if (isOptionSelected && !isSolved) {
+            optClass = 'border-indigo-600 bg-indigo-600/5 dark:border-indigo-500 dark:bg-indigo-500/5 text-indigo-900 dark:text-indigo-300 font-semibold';
+            badgeClass = 'bg-indigo-600 text-white';
+          }
+
+          if (isSolved) {
+            if (isOptionCorrect) {
+              optClass = 'border-emerald-500 bg-emerald-500/10 dark:border-emerald-400 dark:bg-emerald-400/10 text-emerald-900 dark:text-emerald-300 font-bold';
+              badgeClass = 'bg-emerald-500 text-white';
+            } else if (isOptionSelected) {
+              optClass = 'border-rose-500 bg-rose-500/10 dark:border-rose-400 dark:bg-rose-400/10 text-rose-900 dark:text-rose-300';
+              badgeClass = 'bg-rose-500 text-white';
+            } else {
+              optClass = 'border-slate-200/40 dark:border-slate-700/40 opacity-40';
+            }
+          }
+
+          return `
+            <button
+              onclick="selectOption(${q.id}, '${opt.letter}')"
+              ${isSolved ? 'disabled' : ''}
+              class="w-full text-left p-4 rounded-xl border flex items-start space-x-4 transition-all duration-150 text-sm md:text-base lg:text-lg ${optClass}"
+            >
+              <span class="h-7 w-7 text-xs font-bold rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${badgeClass}">
+                ${opt.letter}
+              </span>
+              <span class="flex-1 leading-relaxed pt-0.5">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let footerActionHtml = '';
+        if (isSolved) {
+          footerActionHtml = isCorrect
+            ? `<span class="text-emerald-600 dark:text-emerald-400 text-sm font-bold flex items-center gap-1.5">✔ Resposta Correta! Gabarito Oficial: ${q.correctAnswer}</span>`
+            : `<span class="text-rose-500 text-sm font-bold flex items-center gap-1.5">✘ Resposta Incorreta. O Gabarito oficial é a alternativa: ${q.correctAnswer}</span>`;
+        } else if (selectedLetter) {
+          footerActionHtml = `
+            <span class="text-slate-400 text-sm font-semibold">
+              Sua escolha: <strong class="text-indigo-600 dark:text-indigo-400">${selectedLetter}</strong> (Clique em resolver para avaliar)
+            </span>
+          `;
+        } else {
+          footerActionHtml = `<span class="text-slate-400 text-sm italic">Selecione uma alternativa abaixo...</span>`;
+        }
+
+        const resolveButtonHtml = (!isSolved)
+          ? `
+            <button
+              onclick="resolveQuestion(${q.id})"
+              ${!selectedLetter ? 'disabled' : ''}
+              class="px-5 py-2 text-sm font-extrabold rounded-xl shadow-md transition-all duration-150 ${
+                selectedLetter 
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/10' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed'
+              }"
+            >
+              Resolver Questão
+            </button>
+          `
+          : '';
+
+        return `
+          <div
+            id="question-card-${q.id}"
+            class="p-8 rounded-3xl border transition-all duration-300 scroll-mt-24 ${cardBorderClass}"
+          >
+            <!-- Meta informações -->
+            <div class="flex items-center justify-between mb-4 border-b border-slate-100 dark:border-slate-700/60 pb-4 flex-wrap gap-2">
+              <div class="flex items-center space-x-2">
+                <span class="h-8 w-8 text-xs font-black bg-indigo-600 text-white rounded-lg flex items-center justify-center">
+                  ${q.number}
+                </span>
+                <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                  ${q.section}
+                </span>
+              </div>
+              <div>
+                ${statusBadgeHtml}
+              </div>
+            </div>
+
+            <!-- Reportagem da Questão (Se houver) -->
+            ${newsReportHtml}
+
+            <!-- Pergunta principal -->
+            <div class="mb-6">
+              <p class="text-lg md:text-xl lg:text-2xl font-bold leading-relaxed whitespace-pre-line text-slate-900 dark:text-white">
+                ${formattedText}
+              </p>
+              ${q.contextNote ? `
+                <div class="mt-3 text-xs md:text-sm italic text-indigo-500 dark:text-indigo-400 bg-indigo-500/5 p-3 rounded-lg border border-indigo-500/10">
+                  ${q.contextNote}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Alternativas de Opção -->
+            <div class="space-y-3.5">
+              ${optionsHtml}
+            </div>
+
+            <!-- Footer do Card -->
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between flex-wrap gap-4">
+              <div>
+                ${footerActionHtml}
+              </div>
+              ${resolveButtonHtml}
+            </div>
+
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.selectOption = function(questionId, letter) {
+      if (solved[questionId]) return;
+      userAnswers[questionId] = letter;
+      updateAppUI();
+    };
+
+    window.resolveQuestion = function(questionId) {
+      if (!userAnswers[questionId]) {
+        triggerModal("Selecione uma resposta", "Por favor, selecione uma alternativa antes de resolver esta questão!", "alert");
+        return;
+      }
+      solved[questionId] = true;
+      updateAppUI();
+    };
+
+    window.resolveAllSelected = function() {
+      const newlySolved = { ...solved };
+      let unansweredCount = 0;
+
+      QUESTIONS_DATA.forEach(q => {
+        if (userAnswers[q.id]) {
+          newlySolved[q.id] = true;
+        } else {
+          unansweredCount++;
+        }
+      });
+
+      solved = newlySolved;
+      updateAppUI();
+
+      if (unansweredCount > 0) {
+        triggerModal("Simulado Atualizado", `Respostas validadas! No entanto, deixou ${unansweredCount} questões pendentes sem preenchimento.`, "alert");
+      } else {
+        triggerModal("Simulado Concluído", "Excelente! Todas as suas respostas foram computadas e avaliadas com sucesso.", "alert");
+      }
+    };
+
+    window.scrollToQuestion = function(id) {
+      const el = document.getElementById(`question-card-${id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
+
+    function calculateStats() {
+      const attempted = Object.keys(userAnswers).length;
+      const resolvedCount = Object.keys(solved).length;
+      let correct = 0;
+
+      Object.keys(solved).forEach(qId => {
+        const question = QUESTIONS_DATA.find(q => q.id === parseInt(qId));
+        if (question && userAnswers[qId] === question.correctAnswer) {
+          correct++;
+        }
+      });
+
+      const wrong = resolvedCount - correct;
+      const accuracy = resolvedCount > 0 ? Math.round((correct / resolvedCount) * 100) : 0;
+
+      document.getElementById('stat-attempted').innerText = attempted;
+      document.getElementById('stat-resolved').innerText = resolvedCount;
+      document.getElementById('stat-correct').innerText = correct;
+      document.getElementById('stat-wrong').innerText = wrong;
+      document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+
+      document.getElementById('stat-progress-attempted').style.width = `${(attempted / 50) * 100}%`;
+      document.getElementById('stat-progress-resolved').style.width = `${(resolvedCount / 50) * 100}%`;
+    }
+
+    window.togglePassage = function() {
+      showPassage = !showPassage;
+      const label = document.getElementById('label-toggle-passage');
+      label.innerText = showPassage ? "Ocultar Texto Base" : "Mostrar Texto Base";
+      updateAppUI();
+    };
+
+    window.toggleRevealAll = function() {
+      const label = document.getElementById('label-toggle-reveal');
+      const btn = document.getElementById('btn-toggle-reveal');
+
+      if (!overallReview) {
+        const revealedAnswers = {};
+        const revealedSolved = {};
+        QUESTIONS_DATA.forEach(q => {
+          revealedAnswers[q.id] = q.correctAnswer;
+          revealedSolved[q.id] = true;
+        });
+        userAnswers = revealedAnswers;
+        solved = revealedSolved;
+        overallReview = true;
+        
+        btn.className = "flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-amber-600 text-white shadow-md shadow-amber-600/25 transition-all hover:bg-amber-700";
+        label.innerText = "Ocultar Gabarito";
+      } else {
+        userAnswers = {};
+        solved = {};
+        overallReview = false;
+
+        btn.className = "flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600/20 transition-all";
+        label.innerText = "Gabarito Completo";
+      }
+      updateAppUI();
+    };
+
+    window.confirmResetQuiz = function() {
+      triggerModal(
+        "Reiniciar Simulado", 
+        "Tem a certeza de que deseja limpar todo o seu progresso, acertos e reiniciar as respostas de todo o caderno?", 
+        "confirm", 
+        () => {
+          userAnswers = {};
+          solved = {};
+          overallReview = false;
+          
+          const btn = document.getElementById('btn-toggle-reveal');
+          btn.className = "flex items-center gap-1.5 px-4 py-2 text-sm font-semibold rounded-xl bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-600/20 transition-all";
+          document.getElementById('label-toggle-reveal').innerText = "Gabarito Completo";
+
+          updateAppUI();
+        }
+      );
+    };
+
+    function triggerModal(title, message, type = "alert", onConfirm = null) {
+      const modal = document.getElementById('custom-modal');
+      const mTitle = document.getElementById('modal-title');
+      const mMessage = document.getElementById('modal-message');
+      const mCancelBtn = document.getElementById('modal-cancel-btn');
+      const mConfirmBtn = document.getElementById('modal-confirm-btn');
+
+      mTitle.innerText = title;
+      mMessage.innerText = message;
+
+      if (type === "confirm") {
+        mCancelBtn.style.display = "inline-block";
+        mConfirmBtn.innerText = "Confirmar";
+        mConfirmBtn.onclick = () => {
+          if (onConfirm) onConfirm();
+          closeModal();
+        };
+      } else {
+        mCancelBtn.style.display = "none";
+        mConfirmBtn.innerText = "Fechar";
+        mConfirmBtn.onclick = closeModal;
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    window.closeModal = function() {
+      const modal = document.getElementById('custom-modal');
+      modal.classList.add('hidden');
+    };
+
+    window.toggleDarkMode = function() {
+      isDarkMode = !isDarkMode;
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+
+      if (isDarkMode) {
+        html.classList.add('dark');
+        icon.innerText = "☀️";
+      } else {
+        html.classList.remove('dark');
+        icon.innerText = "🌙";
+      }
+    };
+  </script>
+</body>
+</html>
